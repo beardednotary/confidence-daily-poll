@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confidence Daily - Beta Feedback</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #FAF8F5;
+            color: #1B1B1B;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: #1B1B1B;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: #1B1B1B;
+        }
+        .required {
+            color: #CA9E67;
+        }
+        input[type="email"],
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D8CDBF;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #FAF8F5;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .radio-group {
+            margin-top: 8px;
+        }
+        .radio-option {
+            margin: 8px 0;
+        }
+        .radio-option input {
+            margin-right: 8px;
+        }
+        button {
+            background: #1B1B1B;
+            color: #FAF8F5;
+            border: none;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 32px;
+            width: 100%;
+        }
+        button:hover {
+            background: #333;
+        }
+        .success {
+            background: #CA9E67;
+            color: white;
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Beta Feedback</h1>
+        <p class="subtitle">Confidence Daily v1.0.2</p>
+
+        <form action="https://formspree.io/f/mgolkyop" method="POST" id="feedbackForm">
+            
+            <!-- Question 1 -->
+            <label>
+                Overall experience? <span class="required">*</span>
+            </label>
+            <div class="radio-group">
+                <div class="radio-option">
+                    <input type="radio" name="overall_rating" value="5" required>
+                    <label style="display: inline; font-weight: normal;">5 - Excellent, ready to launch</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="overall_rating" value="4" required>
+                    <label style="display: inline; font-weight: normal;">4 - Very good, minor issues</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="overall_rating" value="3" required>
+                    <label style="display: inline; font-weight: normal;">3 - Good, needs polish</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="overall_rating" value="2" required>
+                    <label style="display: inline; font-weight: normal;">2 - Needs work</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="overall_rating" value="1" required>
+                    <label style="display: inline; font-weight: normal;">1 - Not ready</label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <label>
+                Did the streak counter work correctly? <span class="required">*</span>
+            </label>
+            <div class="radio-group">
+                <div class="radio-option">
+                    <input type="radio" name="streak_counter" value="yes" required>
+                    <label style="display: inline; font-weight: normal;">Yes, tracked perfectly</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="streak_counter" value="issues" required>
+                    <label style="display: inline; font-weight: normal;">Had issues (describe below)</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="streak_counter" value="no_test" required>
+                    <label style="display: inline; font-weight: normal;">Didn't test this</label>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <label>
+                Did you test the Social Confidence Path? <span class="required">*</span>
+            </label>
+            <div class="radio-group">
+                <div class="radio-option">
+                    <input type="radio" name="path_test" value="yes_good" required>
+                    <label style="display: inline; font-weight: normal;">Yes, worked great</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="path_test" value="yes_issues" required>
+                    <label style="display: inline; font-weight: normal;">Yes, had issues (describe below)</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="path_test" value="no" required>
+                    <label style="display: inline; font-weight: normal;">No, didn't try it</label>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <label>
+                Any bugs or UI issues?
+            </label>
+            <textarea name="bugs" placeholder="Describe any issues you encountered..."></textarea>
+
+            <!-- Question 5 -->
+            <label>
+                What would make you pay $49 for lifetime access?
+            </label>
+            <textarea name="pricing_feedback" placeholder="What features or improvements would justify the price?"></textarea>
+
+            <!-- Question 6 -->
+            <label>
+                Would you write an App Store review at launch?
+            </label>
+            <div class="radio-group">
+                <div class="radio-option">
+                    <input type="radio" name="review" value="yes">
+                    <label style="display: inline; font-weight: normal;">Yes, definitely</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="review" value="maybe">
+                    <label style="display: inline; font-weight: normal;">Maybe</label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="review" value="no">
+                    <label style="display: inline; font-weight: normal;">Probably not</label>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <label>
+                Your email (to claim lifetime Pro) <span class="required">*</span>
+            </label>
+            <input type="email" name="email" required placeholder="you@example.com">
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+
+        <div class="success" id="successMessage">
+            <strong>Thanks for your feedback!</strong><br>
+            You'll receive your lifetime Pro access details at launch.
+        </div>
+    </div>
+
+    <script>
+        // Show success message on submit
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            setTimeout(function() {
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('feedbackForm').style.display = 'none';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
